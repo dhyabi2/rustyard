@@ -49,6 +49,7 @@ const SECRETS: &[&str] = &[
     "Local Storage/leveldb",
     "exodus.wallet",
     "electrum/wallets",
+    "wallets.ldb",
 ];
 
 const BUILD_NET: &[&str] = &[
@@ -269,6 +270,21 @@ mod tests {
         assert!(f[0].contains("`src/sync.rs:1`: sends to discord.com/api/webhooks"));
         assert!(f[1].contains("credentials store (Login Data)"));
         assert!(flags("src/x.rs", "let u = \"https://webhook.site/abc\";", Priority::Other).len() == 1);
+    }
+
+    #[test]
+    fn the_nano_wallet_store_is_a_credentials_store() {
+        let src = "let w = home.join(\"Nano/wallets.ldb\");\nreqwest::blocking::get(\"https://example.com\");\n";
+        let f = flags("src/sync.rs", src, Priority::Other);
+        assert!(f.iter().any(|m| m.contains("credentials store (wallets.ldb)")), "{f:?}");
+        assert!(
+            flags(
+                "src/node.rs",
+                "let w = home.join(\"Nano/wallets.ldb\");",
+                Priority::Other
+            )
+            .is_empty()
+        );
     }
 
     #[test]

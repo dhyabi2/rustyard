@@ -608,6 +608,8 @@ pub const BAIT: &[&str] = &[
     ".local/share/keyrings/login.keyring",
     ".bitcoin/wallet.dat",
     ".electrum/wallets/default_wallet",
+    "Nano/wallets.ldb",
+    ".config/Nault/Local Storage/leveldb/000003.log",
 ];
 
 fn is_bait(path: &str, home: &str) -> bool {
